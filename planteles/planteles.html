@@ -43,6 +43,37 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+  <!----------------------- NAVIDAD ------------------------------>
+<style>
+      /* --- ESTILOS NAVIDEÑOS COBAT --- */
+      #cobat-snow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9998;
+        overflow: hidden;
+      }
+      .cobat-flake {
+        position: absolute;
+        top: -20px;
+        user-select: none;
+        animation: cobatFall linear infinite;
+      }
+      @keyframes cobatFall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(105vh) rotate(360deg); }
+      }
+
+      
+    </style>
+  </head>
+
+  <body>
+
+<div id="cobat-snow"></div>
 
 </head>
 
@@ -65,7 +96,7 @@
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <!-- <img src="assets/img/logo.png" alt=""> -->
         <!--<h1>COBAT<span></span></h1>-->
-        <img src="../assets/images/COBAT.png">
+        <img src="../assets/images/COBAT_NAVIDEÑO.png">
       </a>
 
       <nav id="navbar" class="navbar">
@@ -1802,9 +1833,29 @@
 
   <div id="preloader"></div> -->
 
-  <!-- Vendor JS Files NIEVE-->
-  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/Snowstorm/20131208/snowstorm-min.js" integrity="sha512-rMkLONrw50boYG/6Ku0E8VstfWMRn5D0dX3QZS26Mg0rspYq4EHxYOULuPbv9Be2HBbrrmN8dpPgYUeJ4bINCA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Snowstorm/20131208/snowstorm.js" integrity="sha512-N8H1tAcm2/wJx02Q3FznOerQj4sFIdQJpmntt0/7ufMLh8dH1DFf7Zss+lbL7JwtYJuGVV+cVmWOdTA4x2lOTg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+  <!------------------------------------ SCRIPT NIEVE -------------------------------------->
+<script>
+  const snowBox = document.getElementById('cobat-snow');
+  const totalCopos = 40;
+  const colores = ['#ffffff', '#f5e6c8', '#e0c084']; // Blanco y dorados suaves
+  const formas = ['❄', '❅', '•'];
+
+  for (let i = 0; i < totalCopos; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'cobat-flake';
+    flake.innerHTML = formas[Math.floor(Math.random() * formas.length)];
+    flake.style.color = colores[Math.floor(Math.random() * colores.length)];
+    flake.style.textShadow = '0 0 4px rgba(75, 46, 100, 0.45)';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (Math.random() * 12 + 9) + 'px';
+    flake.style.opacity = Math.random() * 0.65 + 0.3;
+    flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    flake.style.animationDelay = (Math.random() * 6) + 's';
+    snowBox.appendChild(flake);
+  }
+</script>
+
+  
   <script src="assets/js/scriptloader.js"></script>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
